@@ -1,0 +1,39 @@
+{
+  "name": "estree-printer",
+  "version": "1.0.0",
+  "description": "Pure ESTree-to-JavaScript printer that restores blank lines directly from AST loc metadata.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./v1": "./src/v1/index.js",
+    "./v2": "./src/v2/index.js",
+    "./v3": "./src/v3/index.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "license": "MIT",
+  "author": "KeshavSoft",
+  "keywords": [
+    "keshavsoft",
+    "estree",
+    "ast",
+    "astring",
+    "printer"
+  ],
+  "scripts": {
+    "build": "npx @keshavsoft/build-cli"
+  },
+  "dependencies": {
+    "astring": "^1.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
