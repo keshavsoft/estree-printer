@@ -1,6 +1,6 @@
 {
   "name": "estree-printer",
-  "version": "1.0.0",
+  "version": "1.4.1",
   "description": "Pure ESTree-to-JavaScript printer that restores blank lines directly from AST loc metadata.",
   "type": "module",
   "main": "./src/index.js",

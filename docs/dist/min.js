@@ -502,9 +502,10 @@ function b(e, t) {
 	let n = new y(t);
 	return n.generator[e.type](e, n), n.output;
 }
-// src/v3/customGenerator.js
+// src/v4/customGenerator.js
 var x = {
 	...v,
+	EmptyStatement() {},
 	ImportDeclaration(e, t) {
 		t.write("import ");
 		let { specifiers: n, attributes: r } = e, { length: i } = n, a = 0;
@@ -554,9 +555,11 @@ var x = {
 		lineEnd: "\n",
 		generator: x
 	};
-	return e?.type !== "Program" || !Array.isArray(e.body) ? b(e, t) : e.body.map((n, r) => {
-		let i = b(n, t).trimEnd();
-		return r === 0 ? i : "\n".repeat(1 + S(e.body[r - 1], n)) + i;
+	if (e?.type !== "Program" || !Array.isArray(e.body)) return b(e, t);
+	let n = e.body.filter((e) => e?.type !== "EmptyStatement");
+	return n.map((e, r) => {
+		let i = b(e, t).trimEnd();
+		return r === 0 ? i : "\n".repeat(1 + S(n[r - 1], e)) + i;
 	}).join("");
 };
 w(T);
