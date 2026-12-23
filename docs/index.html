@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>estree-printer</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #f8fafc;
+        }
+        body {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        h1 { margin-bottom: 0.25rem; }
+        .subtitle { color: #4b5563; margin-top: 0; }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        a { color: #2563eb; }
+    </style>
+</head>
+
+<body>
+    <h1>estree-printer</h1>
+    <p class="subtitle">Pure ESTree-to-JavaScript printer that restores empty lines directly from AST <code>loc</code> metadata.</p>
+
+    <div class="card">
+        <h2>The Story</h2>
+        <p>
+            Instead of maintaining a separate <code>layout.json</code> alongside every AST template,
+            <code>estree-printer</code> reads <code>loc.start.line</code> and <code>loc.end.line</code>
+            directly from each statement and restores the exact blank lines between them.
+        </p>
+        <p>Pure function: one ESTree input &rarr; JavaScript string output. No state, no layout fallback.</p>
+    </div>
+
+    <div class="card">
+        <h2>Module Usage</h2>
+        <pre><code>import printEstree from "estree-printer";
+
+const code = printEstree(ast);</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Browser Global</h2>
+        <pre><code>const code = window.ks.estree.printer(ast);</code></pre>
+    </div>
+
+    <p>
+        <a href="https://github.com/keshavsoft/estree-printer">GitHub</a>
+    </p>
+</body>
+
+</html>
