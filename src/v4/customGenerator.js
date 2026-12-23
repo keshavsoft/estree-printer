@@ -2,9 +2,6 @@ import { baseGenerator } from "astring";
 
 const customGenerator = {
     ...baseGenerator,
-    EmptyStatement() {
-        // Ignore stray EmptyStatement nodes so they don't print standalone `;` lines.
-    },
     ImportDeclaration(node, state) {
         state.write("import ");
         const { specifiers, attributes } = node;

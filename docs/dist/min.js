@@ -505,7 +505,6 @@ function b(e, t) {
 // src/v4/customGenerator.js
 var x = {
 	...v,
-	EmptyStatement() {},
 	ImportDeclaration(e, t) {
 		t.write("import ");
 		let { specifiers: n, attributes: r } = e, { length: i } = n, a = 0;
@@ -549,18 +548,16 @@ var x = {
 		t[n] = t[n] || {}, t = t[n];
 	}
 	t[C.path[C.path.length - 1]] = e;
-}, T = (e) => {
+}, T = (e) => e.replace(/[ \t]*\n[ \t]*;/g, ";"), E = (e) => {
 	let t = {
 		indent: "  ",
 		lineEnd: "\n",
 		generator: x
 	};
-	if (e?.type !== "Program" || !Array.isArray(e.body)) return b(e, t);
-	let n = e.body.filter((e) => e?.type !== "EmptyStatement");
-	return n.map((e, r) => {
-		let i = b(e, t).trimEnd();
-		return r === 0 ? i : "\n".repeat(1 + S(n[r - 1], e)) + i;
-	}).join("");
+	return e?.type !== "Program" || !Array.isArray(e.body) ? T(b(e, t)) : T(e.body.map((n, r) => {
+		let i = b(n, t).trimEnd();
+		return r === 0 ? i : "\n".repeat(1 + S(e.body[r - 1], n)) + i;
+	}).join(""));
 };
-w(T);
-export { T as default };
+w(E);
+export { E as default };
