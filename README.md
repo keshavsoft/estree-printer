@@ -2,6 +2,9 @@
 
 Pure ESTree-to-JavaScript printer that restores empty lines directly from AST `loc` metadata — no `layout.json` required.
 
+- **Docs:** https://keshavsoft.github.io/estree-printer/
+- **GitHub:** https://github.com/keshavsoft/estree-printer
+
 Built on [`astring`](https://github.com/davidbonnet/astring) with support for ES module import attributes (`with { type: "json" }`).
 
 ## Why?
