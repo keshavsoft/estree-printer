@@ -99,16 +99,7 @@ function s(e, t, n, r) {
 		e.write(n), i.type[0] === "L" ? e.write("// " + i.value.trim() + "\n", i) : (e.write("/*"), o(e, i.value, n, r), e.write("*/" + r));
 	}
 }
-function c(e) {
-	let t = e;
-	for (; t != null;) {
-		let { type: e } = t;
-		if (e[0] === "C" && e[1] === "a") return !0;
-		if (e[0] === "M" && e[1] === "e" && e[2] === "m") t = t.object;
-		else return !1;
-	}
-}
-function l(e, t) {
+function c(e, t) {
 	let { generator: n } = e, { declarations: r } = t;
 	e.write(t.kind + " ");
 	let { length: i } = r;
@@ -117,7 +108,7 @@ function l(e, t) {
 		for (let t = 1; t < i; t++) e.write(", "), n.VariableDeclarator(r[t], e);
 	}
 }
-var u, d, f, p, m, h, g = {
+var l, u, d, f, p, m, h = {
 	Program(e, t) {
 		let n = t.indent.repeat(t.indentLevel), { lineEnd: r, writeComments: i } = t;
 		i && e.comments != null && s(t, e.comments, n, r);
@@ -128,7 +119,7 @@ var u, d, f, p, m, h, g = {
 		}
 		i && e.trailingComments != null && s(t, e.trailingComments, n, r);
 	},
-	BlockStatement: h = function(e, t) {
+	BlockStatement: m = function(e, t) {
 		let n = t.indent.repeat(t.indentLevel++), { lineEnd: r, writeComments: i } = t, a = n + t.indent;
 		t.write("{");
 		let o = e.body;
@@ -143,7 +134,7 @@ var u, d, f, p, m, h, g = {
 		} else i && e.comments != null && (t.write(r), s(t, e.comments, a, r), t.write(n));
 		i && e.trailingComments != null && s(t, e.trailingComments, a, r), t.write("}"), t.indentLevel--;
 	},
-	ClassBody: h,
+	ClassBody: m,
 	StaticBlock(e, t) {
 		t.write("static "), this.BlockStatement(e, t);
 	},
@@ -208,25 +199,25 @@ var u, d, f, p, m, h, g = {
 	ForStatement(e, t) {
 		if (t.write("for ("), e.init != null) {
 			let { init: n } = e;
-			n.type[0] === "V" ? l(t, n) : this[n.type](n, t);
+			n.type[0] === "V" ? c(t, n) : this[n.type](n, t);
 		}
 		t.write("; "), e.test && this[e.test.type](e.test, t), t.write("; "), e.update && this[e.update.type](e.update, t), t.write(") "), this[e.body.type](e.body, t);
 	},
-	ForInStatement: u = function(e, t) {
+	ForInStatement: l = function(e, t) {
 		t.write(`for ${e.await ? "await " : ""}(`);
 		let { left: n } = e;
-		n.type[0] === "V" ? l(t, n) : this[n.type](n, t), t.write(e.type[3] === "I" ? " in " : " of "), this[e.right.type](e.right, t), t.write(") "), this[e.body.type](e.body, t);
+		n.type[0] === "V" ? c(t, n) : this[n.type](n, t), t.write(e.type[3] === "I" ? " in " : " of "), this[e.right.type](e.right, t), t.write(") "), this[e.body.type](e.body, t);
 	},
-	ForOfStatement: u,
+	ForOfStatement: l,
 	DebuggerStatement(e, t) {
 		t.write("debugger;", e);
 	},
-	FunctionDeclaration: d = function(e, t) {
+	FunctionDeclaration: u = function(e, t) {
 		t.write((e.async ? "async " : "") + (e.generator ? "function* " : "function ") + (e.id ? e.id.name : ""), e), r(t, e.params), t.write(" "), this[e.body.type](e.body, t);
 	},
-	FunctionExpression: d,
+	FunctionExpression: u,
 	VariableDeclaration(e, t) {
-		l(t, e), t.write(";");
+		c(t, e), t.write(";");
 	},
 	VariableDeclarator(e, t) {
 		this[e.id.type](e.id, t), e.init != null && (t.write(" = "), this[e.init.type](e.init, t));
@@ -321,10 +312,10 @@ var u, d, f, p, m, h, g = {
 	Super(e, t) {
 		t.write("super", e);
 	},
-	RestElement: f = function(e, t) {
+	RestElement: d = function(e, t) {
 		t.write("..."), this[e.argument.type](e.argument, t);
 	},
-	SpreadElement: f,
+	SpreadElement: d,
 	YieldExpression(e, t) {
 		t.write(e.delegate ? "yield*" : "yield"), e.argument && (t.write(" "), this[e.argument.type](e.argument, t));
 	},
@@ -348,7 +339,7 @@ var u, d, f, p, m, h, g = {
 	TaggedTemplateExpression(e, t) {
 		a(t, e.tag, e), this[e.quasi.type](e.quasi, t);
 	},
-	ArrayExpression: m = function(e, t) {
+	ArrayExpression: p = function(e, t) {
 		if (t.write("["), e.elements.length > 0) {
 			let { elements: n } = e, { length: r } = n;
 			for (let e = 0;;) {
@@ -362,7 +353,7 @@ var u, d, f, p, m, h, g = {
 		}
 		t.write("]");
 	},
-	ArrayPattern: m,
+	ArrayPattern: p,
 	ObjectExpression(e, t) {
 		let n = t.indent.repeat(t.indentLevel++), { lineEnd: r, writeComments: i } = t, a = n + t.indent;
 		if (t.write("{"), e.properties.length > 0) {
@@ -410,11 +401,11 @@ var u, d, f, p, m, h, g = {
 	AssignmentPattern(e, t) {
 		this[e.left.type](e.left, t), t.write(" = "), this[e.right.type](e.right, t);
 	},
-	BinaryExpression: p = function(e, t) {
+	BinaryExpression: f = function(e, t) {
 		let n = e.operator === "in";
 		n && t.write("("), a(t, e.left, e, !1), t.write(" " + e.operator + " "), a(t, e.right, e, !0), n && t.write(")");
 	},
-	LogicalExpression: p,
+	LogicalExpression: f,
 	ConditionalExpression(e, t) {
 		let { test: n } = e, r = t.expressionsPrecedence[n.type];
 		r === 17 || r <= t.expressionsPrecedence.ConditionalExpression ? (t.write("("), this[n.type](n, t), t.write(")")) : this[n.type](n, t), t.write(" ? "), this[e.consequent.type](e.consequent, t), t.write(" : "), this[e.alternate.type](e.alternate, t);
@@ -422,7 +413,15 @@ var u, d, f, p, m, h, g = {
 	NewExpression(e, t) {
 		t.write("new ");
 		let n = t.expressionsPrecedence[e.callee.type];
-		n === 17 || n < t.expressionsPrecedence.CallExpression || c(e.callee) ? (t.write("("), this[e.callee.type](e.callee, t), t.write(")")) : this[e.callee.type](e.callee, t), r(t, e.arguments);
+		n === 17 || n < t.expressionsPrecedence.CallExpression || function(e) {
+			let t = e;
+			for (; t != null;) {
+				let { type: e } = t;
+				if (e[0] === "C" && e[1] === "a") return !0;
+				if (e[0] === "M" && e[1] === "e" && e[2] === "m") t = t.object;
+				else return !1;
+			}
+		}(e.callee) ? (t.write("("), this[e.callee.type](e.callee, t), t.write(")")) : this[e.callee.type](e.callee, t), r(t, e.arguments);
 	},
 	CallExpression(e, t) {
 		let n = t.expressionsPrecedence[e.callee.type];
@@ -451,10 +450,10 @@ var u, d, f, p, m, h, g = {
 		let { regex: n } = e;
 		t.write(`/${n.pattern}/${n.flags}`, e);
 	}
-}, _ = {}, v = g, y = class {
+}, g = {}, _ = class {
 	constructor(e) {
-		let t = e ?? _;
-		this.output = "", t.output == null ? this.output = "" : (this.output = t.output, this.write = this.writeToStream), this.generator = t.generator == null ? g : t.generator, this.expressionsPrecedence = t.expressionsPrecedence == null ? n : t.expressionsPrecedence, this.indent = t.indent == null ? "  " : t.indent, this.lineEnd = t.lineEnd == null ? "\n" : t.lineEnd, this.indentLevel = t.startingIndentLevel == null ? 0 : t.startingIndentLevel, this.writeComments = t.comments ? t.comments : !1, t.sourceMap != null && (this.write = t.output == null ? this.writeAndMap : this.writeToStreamAndMap, this.sourceMap = t.sourceMap, this.line = 1, this.column = 0, this.lineEndSize = this.lineEnd.split("\n").length - 1, this.mapping = {
+		let t = e ?? g;
+		this.output = "", t.output == null ? this.output = "" : (this.output = t.output, this.write = this.writeToStream), this.generator = t.generator == null ? h : t.generator, this.expressionsPrecedence = t.expressionsPrecedence == null ? n : t.expressionsPrecedence, this.indent = t.indent == null ? "  " : t.indent, this.lineEnd = t.lineEnd == null ? "\n" : t.lineEnd, this.indentLevel = t.startingIndentLevel == null ? 0 : t.startingIndentLevel, this.writeComments = t.comments ? t.comments : !1, t.sourceMap != null && (this.write = t.output == null ? this.writeAndMap : this.writeToStreamAndMap, this.sourceMap = t.sourceMap, this.line = 1, this.column = 0, this.lineEndSize = this.lineEnd.split("\n").length - 1, this.mapping = {
 			original: null,
 			generated: this,
 			name: void 0,
@@ -498,13 +497,13 @@ var u, d, f, p, m, h, g = {
 		return this.output;
 	}
 };
-function b(e, t) {
-	let n = new y(t);
+function v(e, t) {
+	let n = new _(t);
 	return n.generator[e.type](e, n), n.output;
 }
 // src/v4/customGenerator.js
-var x = {
-	...v,
+var y = {
+	...h,
 	ImportDeclaration(e, t) {
 		t.write("import ");
 		let { specifiers: n, attributes: r } = e, { length: i } = n, a = 0;
@@ -533,31 +532,39 @@ var x = {
 		}
 		t.write(";");
 	}
-}, S = (e, t) => {
+}, 
+// src/v4/getLineGap.js
+b = (e, t) => {
 	let n = e?.loc?.end?.line, r = t?.loc?.start?.line;
 	return !Number.isInteger(n) || !Number.isInteger(r) ? 0 : Math.max(0, r - n - 1);
-}, C = { path: [
+}, 
+// src/v4/registerGlobal/meta.js
+x = { path: [
 	"ks",
 	"estree",
 	"printer"
-] }, w = (e) => {
+] }, 
+// src/v4/registerGlobal/index.js
+S = (e) => {
 	if (typeof window > "u") return;
 	let t = window;
-	for (let e = 0; e < C.path.length - 1; e++) {
-		let n = C.path[e];
+	for (let e = 0; e < x.path.length - 1; e++) {
+		let n = x.path[e];
 		t[n] = t[n] || {}, t = t[n];
 	}
-	t[C.path[C.path.length - 1]] = e;
-}, T = (e) => e.replace(/[ \t]*\n[ \t]*;/g, ";"), E = (e) => {
+	t[x.path[x.path.length - 1]] = e;
+}, 
+// src/v4/index.js
+C = (e) => e.replace(/[ \t]*\n[ \t]*;/g, ";"), w = (e) => {
 	let t = {
 		indent: "  ",
 		lineEnd: "\n",
-		generator: x
+		generator: y
 	};
-	return e?.type !== "Program" || !Array.isArray(e.body) ? T(b(e, t)) : T(e.body.map((n, r) => {
-		let i = b(n, t).trimEnd();
-		return r === 0 ? i : "\n".repeat(1 + S(e.body[r - 1], n)) + i;
+	return e?.type !== "Program" || !Array.isArray(e.body) ? C(v(e, t)) : C(e.body.map((n, r) => {
+		let i = v(n, t).trimEnd();
+		return r === 0 ? i : "\n".repeat(1 + b(e.body[r - 1], n)) + i;
 	}).join(""));
 };
-w(E);
-export { E as default };
+S(w);
+export { w as default };
