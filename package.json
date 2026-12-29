@@ -20,6 +20,14 @@
   },
   "license": "MIT",
   "author": "KeshavSoft",
+  "homepage": "https://keshavsoft.github.io/estree-printer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/estree-printer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/estree-printer/issues"
+  },
   "keywords": [
     "keshavsoft",
     "estree",

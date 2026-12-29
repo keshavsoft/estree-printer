@@ -2,6 +2,7 @@
 
 Pure ESTree-to-JavaScript printer that restores empty lines directly from AST `loc` metadata — no `layout.json` required.
 
+- **npm:** https://www.npmjs.com/package/estree-printer
 - **Docs:** https://keshavsoft.github.io/estree-printer/
 - **GitHub:** https://github.com/keshavsoft/estree-printer
 
@@ -61,16 +62,11 @@ Uses `npx @keshavsoft/build-cli` to generate the browser bundle into `docs/dist`
 
 ```text
 src/
-  index.js              # Re-exports latest version (v3)
+  index.js              # Re-exports latest version (v4 · 1.4.3)
   v1/                   # Initial CDN-based single-file version
   v2/                   # astring npm dependency, modular helpers
-  v3/                   # Current: registerGlobal -> window.ks.estree.printer
-    index.js
-    customGenerator.js
-    getLineGap.js
-    registerGlobal/
-      meta.js
-      index.js
+  v3/                   # registerGlobal -> window.ks.estree.printer
+  v4/                   # Current active export
 docs/
   index.html            # Project overview page
 ```
